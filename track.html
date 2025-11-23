@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | BYTE BITEZ</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <script src="js/api.js"></script>
+    
+    <style>
+        /* ROOT VARIABLES */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --accent-orange: #ff6b35;
+            --accent-yellow: #f7c548;
+            --accent-red: #e23e57;
+            --accent-green: #2ecc71;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #666666;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-color: rgba(255, 107, 53, 0.3);
+            --transition-fast: 0.2s ease;
+            --transition-medium: 0.3s ease;
+            --transition-slow: 0.5s ease;
+        }
+
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVIGATION */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all var(--transition-medium);
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+        }
+
+        .back-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-primary);
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            padding-top: 120px;
+            padding-bottom: 60px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* NO ORDERS STATE */
+        .no-orders {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .no-orders-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 30px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 2px solid var(--glass-border);
+        }
+
+        .no-orders h3 {
+            font-size: 1.8rem;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .no-orders p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            color: white;
+            box-shadow: 0 4px 20px var(--shadow-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px var(--shadow-color);
+        }
+
+        /* ORDERS GRID */
+        .orders-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .order-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 32px;
+            transition: all var(--transition-medium);
+            animation: slideIn 0.5s ease;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .order-card:hover {
+            border-color: var(--accent-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .order-id-section {
+            flex: 1;
+        }
+
+        .order-id {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 8px;
+        }
+
+        .order-date {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .order-status-badge {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pending {
+            background: rgba(247, 197, 72, 0.15);
+            color: var(--accent-yellow);
+            border: 1px solid rgba(247, 197, 72, 0.3);
+        }
+
+        .status-confirmed {
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-preparing {
+            background: rgba(255, 107, 53, 0.15);
+            color: var(--accent-orange);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .status-out_for_delivery {
+            background: rgba(52, 152, 219, 0.15);
+            color: #3498db;
+            border: 1px solid rgba(52, 152, 219, 0.3);
+        }
+
+        .status-delivered {
+            background: rgba(46, 204, 113, 0.15);
+            color: var(--accent-green);
+            border: 1px solid rgba(46, 204, 113, 0.3);
+        }
+
+        .status-cancelled {
+            background: rgba(226, 62, 87, 0.15);
+            color: var(--accent-red);
+            border: 1px solid rgba(226, 62, 87, 0.3);
+        }
+
+        .status-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* PROGRESS TRACKER */
+        .progress-tracker {
+            margin: 32px 0;
+            padding: 32px;
+            background: var(--glass-bg);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--glass-border);
+            z-index: 0;
+        }
+
+        .progress-line-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-green));
+            transition: width 1s ease;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 3px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: all var(--transition-medium);
+            position: relative;
+        }
+
+        .step-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-muted);
+            transition: stroke var(--transition-medium);
+        }
+
+        .progress-step.active .step-icon {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            border-color: var(--accent-orange);
+            animation: stepPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes stepPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 107, 53, 0); }
+        }
+
+        .progress-step.active .step-icon svg {
+            stroke: white;
+        }
+
+        .progress-step.completed .step-icon {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+        }
+
+        .progress-step.completed .step-icon svg {
+            stroke: white;
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            transition: color var(--transition-medium);
+        }
+
+        .progress-step.active .step-label,
+        .progress-step.completed .step-label {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ORDER DETAILS */
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent-orange);
+        }
+
+        .info-content h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .info-content p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* ORDER ITEMS */
+        .order-items {
+            margin-top: 24px;
+        }
+
+        .items-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .items-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .items-toggle {
+            background: none;
+            border: none;
+            color: var(--accent-orange);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity var(--transition-fast);
+        }
+
+        .items-toggle:hover {
+            opacity: 0.8;
+        }
+
+        .items-toggle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--accent-orange);
+            transition: transform var(--transition-medium);
+        }
+
+        .items-toggle.open svg {
+            transform: rotate(180deg);
+        }
+
+        .items-list {
+            display: none;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .items-list.open {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--glass-bg);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-quantity {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-orange);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .item-name {
+            font-weight: 600;
+        }
+
+        .item-price {
+            color: var(--accent-orange);
+            font-weight: 700;
+        }
+
+        /* ORDER FOOTER */
+        .order-footer {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .order-total {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .total-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-orange);
+            border-color: var(--accent-orange);
+        }
+
+        /* ESTIMATED DELIVERY */
+        .delivery-estimate {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(46, 204, 113, 0.1));
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .estimate-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .estimate-time {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .estimate-time svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--accent-orange);
+            animation: rotate 2s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* LOADING STATE */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            border: 4px solid var(--glass-border);
+            border-top-color: var(--accent-orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .progress-steps {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .progress-line {
+                display: none;
+            }
+
+            .progress-step {
+                flex: 0 0 45%;
+            }
+
+            .order-info {
+                grid-template-columns: 1fr;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .order-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🍔</div>
+                BYTE<span>BITEZ</span>
+            </a>
+            <a href="index.html" class="back-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                Back to Home
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+                <h1 class="page-title">Track Your Orders</h1>
+                <p class="page-subtitle">Monitor your order status in real-time</p>
+            </div>
+
+            <!-- LOADING STATE -->
+            <div id="loadingState" class="loading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p style="color: var(--text-secondary);">Loading your orders...</p>
+            </div>
+
+            <!-- NO ORDERS STATE -->
+            <div id="noOrdersState" class="no-orders" style="display: none;">
+                <div class="no-orders-icon">📦</div>
+                <h3>No Orders Yet</h3>
+                <p>You haven't placed any orders. Start ordering your favorite food!</p>
+                <a href="index.html#menu" class="btn btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    Browse Menu
+                </a>
+            </div>
+
+            <!-- ORDERS GRID -->
+            <div id="ordersGrid" class="orders-grid"></div>
+        </div>
+    </main>
+
+    <script>
+        // ============================================
+        // TRACK ORDER PAGE LOGIC
+        // ============================================
+
+        // Status configurations
+        const statusConfig = {
+            pending: {
+                label: 'Order Pending',
+                icon: '⏳',
+                color: 'yellow',
+                progress: 0
+            },
+            confirmed: {
+                label: 'Order Confirmed',
+                icon: '✓',
+                color: 'green',
+                progress: 25
+            },
+            preparing: {
+                label: 'Preparing',
+                icon: '👨‍🍳',
+                color: 'orange',
+                progress: 50
+            },
+            out_for_delivery: {
+                label: 'Out for Delivery',
+                icon: '🚴',
+                color: 'blue',
+                progress: 75
+            },
+            delivered: {
+                label: 'Delivered',
+                icon: '✓',
+                color: 'green',
+                progress: 100
+            },
+            cancelled: {
+                label: 'Cancelled',
+                icon: '✗',
+                color: 'red',
+                progress: 0
+            }
+        };
+
+        // Progress steps
+        const progressSteps = [
+            { key: 'confirmed', label: 'Confirmed', icon: 'check' },
+            { key: 'preparing', label: 'Preparing', icon: 'chef' },
+            { key: 'out_for_delivery', label: 'On the Way', icon: 'delivery' },
+            { key: 'delivered', label: 'Delivered', icon: 'success' }
+        ];
+
+        // Get SVG icons
+        function getStepIcon(iconType) {
+            const icons = {
+                check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+                chef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path><line x1="6" y1="17" x2="18" y2="17"></line></svg>',
+                delivery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>',
+                success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>'
+            };
+            return icons[iconType] || icons.check;
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+
+            if (diffMins < 1) return 'Just now';
+            if (diffMins < 60) return `${diffMins} minutes ago`;
+            if (diffHours < 24) return `${diffHours} hours ago`;
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // Get step state
+        function getStepState(stepKey, currentStatus) {
+            const statusOrder = ['pending', 'confirmed', 'preparing', 'out_for_delivery', 'delivered'];
+            const currentIndex = statusOrder.indexOf(currentStatus);
+            const stepIndex = statusOrder.indexOf(stepKey);
+
+            if (currentStatus === 'cancelled') return 'inactive';
+            if (stepIndex < currentIndex) return 'completed';
+            if (stepIndex === currentIndex) return 'active';
+            return 'inactive';
+        }
+
+        // Calculate progress percentage
+        function calculateProgress(status) {
+            const statusOrder = ['pending', 'confirmed', 'preparing', 'out_for_delivery', 'delivered'];
+            const index = statusOrder.indexOf(status);
+            return index >= 0 ? (index / (statusOrder.length - 1)) * 100 : 0;
+        }
+
+        // Create order card HTML
+        function createOrderCard(order) {
+            const config = statusConfig[order.status] || statusConfig.pending;
+            const progressPercent = calculateProgress(order.status);
+
+            return `
+                <div class="order-card">
+                    <!-- Order Header -->
+                    <div class="order-header">
+                        <div class="order-id-section">
+                            <div class="order-id">Order #${order.id}</div>
+                            <div class="order-date">${formatDate(order.created_at)}</div>
+                        </div>
+                        <div class="order-status-badge status-${order.status}">
+                            <span class="status-icon">${config.icon}</span>
+                            ${config.label}
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracker -->
+                    ${order.status !== 'cancelled' ? `
+                    <div class="progress-tracker">
+                        <div class="progress-steps">
+                            <div class="progress-line">
+                                <div class="progress-line-fill" style="width: ${progressPercent}%"></div>
+                            </div>
+                            ${progressSteps.map(step => {
+                                const state = getStepState(step.key, order.status);
+                                return `
+                                    <div class="progress-step ${state}">
+                                        <div class="step-icon">
+                                            ${getStepIcon(step.icon)}
+                                        </div>
+                                        <span class="step-label">${step.label}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Delivery Estimate -->
+                    ${order.status !== 'delivered' && order.status !== 'cancelled' ? `
+                    <div class="delivery-estimate">
+                        <div class="estimate-label">Estimated Delivery</div>
+                        <div class="estimate-time">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            ${order.estimated_delivery}
+                            </div>
+                    </div>
+                    ` : ''}
+
+                    <!-- Order Information -->
+                    <div class="order-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="info-content">
+                                <h4>Delivery Address</h4>
+                                <p>${order.address || 'Not specified'}</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                                </svg>
+                            </div>
+                            <div class="info-content">
+                                <h4>Payment Method</h4>
+                                <p>${order.payment_method || 'Cash on Delivery'}</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="info-content">
+                                <h4>Contact</h4>
+                                <p>${order.phone || 'Not provided'}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Items -->
+                    <div class="order-items">
+                        <div class="items-header">
+                            <h3>Order Items (${order.items.length})</h3>
+                            <button class="items-toggle" onclick="toggleItems(${order.id})">
+                                <span class="toggle-text">View Items</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="items-list" id="items-${order.id}">
+                            ${order.items.map(item => `
+                                <div class="order-item" style="animation: slideInItem 0.4s ease forwards; opacity: 0;">
+                                    <div class="item-info">
+                                        <div class="item-quantity">${item.quantity}x</div>
+                                        <span class="item-name">${item.name}</span>
+                                    </div>
+                                    <span class="item-price">Rs ${(item.price * item.quantity).toFixed(2)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Order Footer -->
+                    <div class="order-footer">
+                        <div class="order-total">
+                            <span class="total-label">Total Amount</span>
+                            <span class="total-amount">Rs ${order.total.toFixed(2)}</span>
+                        </div>
+                        <div class="order-actions">
+                            ${order.status !== 'delivered' && order.status !== 'cancelled' ? `
+                                <button class="btn btn-secondary" onclick="contactSupport(${order.id})">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                    Contact Support
+                                </button>
+                            ` : ''}
+                            ${order.status === 'delivered' ? `
+                                <button class="btn btn-primary" onclick="reorder(${order.id})">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                    Reorder
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Toggle items visibility
+        function toggleItems(orderId) {
+            const itemsList = document.getElementById(`items-${orderId}`);
+            const toggleBtn = event.currentTarget;
+            const toggleText = toggleBtn.querySelector('.toggle-text');
+            
+            if (itemsList.classList.contains('open')) {
+                itemsList.classList.remove('open');
+                toggleBtn.classList.remove('open');
+                toggleText.textContent = 'View Items';
+            } else {
+                itemsList.classList.add('open');
+                toggleBtn.classList.add('open');
+                toggleText.textContent = 'Hide Items';
+                
+                // Animate items with stagger
+                const items = itemsList.querySelectorAll('.order-item');
+                items.forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.1}s`;
+                });
+            }
+        }
+
+        // Contact support
+        function contactSupport(orderId) {
+            alert(`Support contact for Order #${orderId}\n\nPhone: +92 300 1234567\nEmail: support@bytebitez.com\n\nWe're here to help 24/7!`);
+        }
+
+        // Reorder function
+        function reorder(orderId) {
+            const order = mockOrders.find(o => o.id === orderId);
+            if (order) {
+                // Store items in cart
+                localStorage.setItem('reorderItems', JSON.stringify(order.items));
+                alert('Items added to cart! Redirecting to menu...');
+                setTimeout(() => {
+                    window.location.href = 'index.html#menu';
+                }, 1000);
+            }
+        }
+
+        // Load orders
+        async function loadOrders() {
+            const loadingState = document.getElementById('loadingState');
+            const noOrdersState = document.getElementById('noOrdersState');
+            const ordersGrid = document.getElementById('ordersGrid');
+
+            loadingState.style.display = 'block';
+            noOrdersState.style.display = 'none';
+            ordersGrid.innerHTML = '';
+
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Get orders (mock data for now)
+                const orders = getMockOrders();
+
+                loadingState.style.display = 'none';
+
+                if (orders.length === 0) {
+                    noOrdersState.style.display = 'block';
+                } else {
+                    orders.forEach((order, index) => {
+                        const orderCard = createOrderCard(order);
+                        ordersGrid.innerHTML += orderCard;
+                        
+                        // Add stagger animation
+                        setTimeout(() => {
+                            const cards = ordersGrid.querySelectorAll('.order-card');
+                            if (cards[index]) {
+                                cards[index].style.animationDelay = `${index * 0.1}s`;
+                            }
+                        }, 10);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                loadingState.style.display = 'none';
+                noOrdersState.style.display = 'block';
+            }
+        }
+
+        // Mock orders data
+        let mockOrders = [];
+
+        function getMockOrders() {
+            // Try to get from localStorage first
+            const storedOrders = localStorage.getItem('userOrders');
+            if (storedOrders) {
+                mockOrders = JSON.parse(storedOrders);
+                return mockOrders;
+            }
+
+            // Return mock data if no orders in localStorage
+            mockOrders = [
+                {
+                    id: 1001,
+                    status: 'out_for_delivery',
+                    created_at: new Date(Date.now() - 1800000).toISOString(),
+                    estimated_delivery: '15-20 mins',
+                    address: '123 Main Street, Karachi',
+                    payment_method: 'Cash on Delivery',
+                    phone: '+92 300 1234567',
+                    total: 1850.00,
+                    items: [
+                        { name: 'Classic Burger', price: 599, quantity: 2 },
+                        { name: 'Cheese Fries', price: 299, quantity: 1 },
+                        { name: 'Chocolate Shake', price: 349, quantity: 1 }
+                    ]
+                },
+                {
+                    id: 1000,
+                    status: 'delivered',
+                    created_at: new Date(Date.now() - 86400000).toISOString(),
+                    estimated_delivery: 'Delivered',
+                    address: '456 Park Avenue, Karachi',
+                    payment_method: 'Credit Card',
+                    phone: '+92 300 7654321',
+                    total: 2450.00,
+                    items: [
+                        { name: 'Spicy Chicken Burger', price: 699, quantity: 2 },
+                        { name: 'Onion Rings', price: 249, quantity: 2 },
+                        { name: 'Vanilla Shake', price: 349, quantity: 2 }
+                    ]
+                },
+                {
+                    id: 999,
+                    status: 'preparing',
+                    created_at: new Date(Date.now() - 3600000).toISOString(),
+                    estimated_delivery: '30-35 mins',
+                    address: '789 Garden Road, Karachi',
+                    payment_method: 'Cash on Delivery',
+                    phone: '+92 301 9876543',
+                    total: 1299.00,
+                    items: [
+                        { name: 'Veggie Burger', price: 549, quantity: 1 },
+                        { name: 'Regular Fries', price: 199, quantity: 1 },
+                        { name: 'Lemonade', price: 249, quantity: 1 }
+                    ]
+                }
+            ];
+
+            return mockOrders;
+        }
+
+        // Add slide in animation for items
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInItem {
+                from {
+                    opacity: 0;
+                    transform: translateX(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            /* Particle background animation */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: radial-gradient(circle at 20% 50%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
+                            radial-gradient(circle at 80% 80%, rgba(46, 204, 113, 0.05) 0%, transparent 50%),
+                            radial-gradient(circle at 40% 20%, rgba(247, 197, 72, 0.05) 0%, transparent 50%);
+                animation: particleFloat 20s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            @keyframes particleFloat {
+                0%, 100% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.8; transform: scale(1.1); }
+            }
+
+            /* Glow effect on hover */
+            .order-card::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: -2px;
+                right: -2px;
+                bottom: -2px;
+                background: linear-gradient(45deg, var(--accent-orange), var(--accent-red), var(--accent-green), var(--accent-yellow));
+                border-radius: 24px;
+                opacity: 0;
+                transition: opacity var(--transition-medium);
+                z-index: -1;
+                filter: blur(20px);
+            }
+
+            .order-card:hover::before {
+                opacity: 0.3;
+            }
+
+            .order-card {
+                position: relative;
+            }
+
+            /* Enhanced status badge animation */
+            .order-status-badge {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .order-status-badge::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                animation: shine 3s infinite;
+            }
+
+            @keyframes shine {
+                to { left: 100%; }
+            }
+
+            /* Progress line glow */
+            .progress-line-fill {
+                box-shadow: 0 0 10px var(--accent-orange), 0 0 20px var(--accent-orange);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .progress-line-fill::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+                animation: progressShine 2s infinite;
+            }
+
+            @keyframes progressShine {
+                to { left: 200%; }
+            }
+
+            /* Button ripple effect */
+            .btn {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .btn::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s, height 0.6s;
+            }
+
+            .btn:active::after {
+                width: 300px;
+                height: 300px;
+            }
+
+            /* Delivery estimate pulse */
+            .delivery-estimate {
+                animation: estimatePulse 2s ease-in-out infinite;
+            }
+
+            @keyframes estimatePulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+            }
+
+            /* Enhanced loading spinner */
+            .loading-spinner {
+                position: relative;
+            }
+
+            .loading-spinner::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 40px;
+                height: 40px;
+                border: 4px solid transparent;
+                border-top-color: var(--accent-red);
+                border-radius: 50%;
+                transform: translate(-50%, -50%);
+                animation: spin 1.5s linear infinite reverse;
+            }
+
+            /* Smooth page transitions */
+            .main-content {
+                animation: pageLoad 0.8s ease;
+            }
+
+            @keyframes pageLoad {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrders();
+
+            // Add parallax effect to page header
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('.page-header');
+                if (header) {
+                    const scrolled = window.pageYOffset;
+                    header.style.transform = `translateY(${scrolled * 0.3}px)`;
+                    header.style.opacity = 1 - (scrolled / 300);
+                }
+            });
+        });
+
+        // Auto-refresh for active orders
+        setInterval(() => {
+            const orders = getMockOrders();
+            const hasActiveOrders = orders.some(o => 
+                o.status !== 'delivered' && o.status !== 'cancelled'
+            );
+            
+            if (hasActiveOrders && document.visibilityState === 'visible') {
+                // Could refresh order status here
+                console.log('Checking for order updates...');
+            }
+        }, 30000); // Check every 30 seconds
+    </script>
+</body>
+</html>
